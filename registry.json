@@ -384,8 +384,8 @@
       "name": "Release Testing",
       "author": "PeckBoard",
       "homepage": "https://github.com/PeckBoard/release-testing",
-      "description": "Decide whether a commit may go to production. Pick a repository, a worktree and two commits; a planner session reads the diff, traces every changed symbol to the entry points that reach it (HTTP, gRPC, page, job, webhook, CLI, migration, event), and plans, runs and reports a test for each route from a detached worktree (your checkout is never touched). A sidebar page shows it live: changed symbols as they are traced, each route red (no test), orange (planned or running), green (proven with evidence) or blue (issue found), icons for what each test proved (DB, code, gRPC, HTTP, browser, manual), the code path and the activity feed. The verdict reads Ready only when every route found is proven and every changed symbol without a route is accepted with a reason. Accept such symbols, ask the planner for a test or a retest, and file a Peckboard card from an issue. Sessions can start and follow runs through MCP tools (release_testing_start and friends).",
-      "version": "0.1.0",
+      "description": "Decide whether a commit may go to production. Pick a repository, a worktree and two commits; a planner session reads the diff, traces every changed symbol to the entry points that reach it (HTTP, gRPC, page, job, webhook, CLI, migration, event), and plans, runs and reports a test for each route from a detached worktree (your checkout is never touched). A sidebar page shows it live: changed symbols as they are traced, each route red (no test), orange (planned or running), green (proven with evidence) or blue (issue found), icons for what each test proved (DB, code, gRPC, HTTP, browser, manual), the code path and the activity feed. The verdict reads Ready only when every route found is proven and every changed symbol without a route is accepted with a reason. Accept such symbols, ask the planner for a test or a retest, and file a Peckboard card from an issue. Any session can do all of it through MCP tools: pick inputs and start a run, read status, routes, code paths, test results, symbols and activity, and cancel, delete, message, retest, accept symbols or file cards.",
+      "version": "0.2.0",
       "tags": [
         "testing",
         "release",
@@ -398,8 +398,8 @@
         "http.request.authed",
         "session.agent.ended"
       ],
-      "url": "https://github.com/PeckBoard/release-testing/releases/download/v0.1.0/release-testing.wasm",
-      "sha256": "805a52f52d30f8116de739f04594982637c3513801bbc2bc93a2d29cfc33570d",
+      "url": "https://github.com/PeckBoard/release-testing/releases/download/v0.2.0/release-testing.wasm",
+      "sha256": "aa52392dcaaacfc75fe82d4afc511c852281e87db816440550c853452d812070",
       "min_peckboard": "0.1.190"
     },
     {
