@@ -483,7 +483,7 @@
       "description": "Review a storyboard against its manuscript with one Peckboard session per reviewer role. Eleven reviewers \u2014 dialogue, anatomy, character, environment, shot grammar, story coverage, cold read, timing and sound, geospatial, framing and inventory \u2014 check every pane, each in a fresh session, and report findings with a severity, the rectangle on the drawing and a proposed fix; a reviewer sees the drawing itself through the plugin, so it judges the pixels. An environment model of the set, drawn as a 2D plan and a 3D view, feeds computed geometry checks: the 180\u00b0 line, a route that crosses a wall, a sightline through a wall, a camera outside every room, an object that jumps, and the shot size the pane camera implies against the one the pane is drawn as. Fixes are recorded as changes and re-reviewed in scoped, batched rounds against a findings ledger with stable ids, so a finding can be reported, fixed and seen to be fixed; a round cap pauses the run for the owner, and only the owner waives, and only a minor. A sidebar page shows it all live: the reviews and the sessions, the drawn pane with its finding boxes and the pane camera's 3D inset, the whole page, the 2D plan and the 3D model, the filmstrip, the severity stats and the findings feed, and a view per reviewer. Any session can start a run, read it and record a change through MCP tools.",
       "author": "PeckBoard",
       "homepage": "https://github.com/PeckBoard/storyboarding",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "tags": [
         "storyboard",
         "review",
@@ -497,8 +497,8 @@
         "http.request.authed",
         "session.agent.ended"
       ],
-      "url": "https://github.com/PeckBoard/storyboarding/releases/download/v0.1.0/storyboarding.wasm",
-      "sha256": "0da586eedd18ee6329371c8d4c299fb30051f1e03d724814799a03ca1a37f1c5",
+      "url": "https://github.com/PeckBoard/storyboarding/releases/download/v0.1.1/storyboarding.wasm",
+      "sha256": "7f947cc6b01889b0c6a29a4ff360337d5bde6717894c1703a089933f49648535",
       "min_peckboard": "0.1.190"
     }
   ],
