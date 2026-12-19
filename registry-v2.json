@@ -654,7 +654,7 @@
       "description": "Storyboarding: review a storyboard against its manuscript, or write one from a text chapter (URL, document or PDF) with an image-generating artist session and then review it. One Peckboard session per reviewer role (dialogue, anatomy, character, environment, shot grammar, coverage, cold read, timing and sound, geospatial, framing, inventory) checks every pane and sweeps neighbouring panes for the same issue; an environment model drawn as a 2D plan and a 3D view feeds computed geometry checks (180° line, routes through walls, sightlines, expected shot size, lens contact, character heights); a per-character look timeline keeps clothing, hair and damage consistent; a fix desk merges every reviewer's asks per pane into one proposed area-only fix image; references export to a library for later chapters. Changes are reviewed in scoped, batched rounds against a stable findings ledger. The page shows the run live with a view per reviewer.",
       "author": "PeckBoard",
       "homepage": "https://github.com/PeckBoard/storyboarding",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "tags": [
         "storyboard",
         "review",
@@ -677,8 +677,8 @@
         "sessions-read",
         "user-authority"
       ],
-      "url": "https://github.com/PeckBoard/storyboarding/releases/download/v1.3.0/storyboarding.wasm",
-      "sha256": "aef65e6d137cf6829c02f481ff65af92af9dd5a5605021f1ee09a1377732b5e4",
+      "url": "https://github.com/PeckBoard/storyboarding/releases/download/v1.4.0/storyboarding.wasm",
+      "sha256": "5556ef8da3acc2124149086dda5b5163fbdcb63cd934aa3b13278135cdf768b4",
       "min_peckboard": "0.2.0"
     }
   ],
