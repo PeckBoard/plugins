@@ -654,7 +654,7 @@
       "description": "Storyboarding: review a storyboard against its manuscript, or write one from a text chapter (URL, document or PDF) with an image-generating artist session and then review it. One Peckboard session per reviewer role (dialogue, anatomy, character, environment, shot grammar, coverage, cold read, timing and sound, geospatial, framing, inventory) checks every pane and sweeps neighbouring panes for the same issue; a persistent run chat room with a channel per finding lets sessions discuss and debate fixes, and no finding is resolved until the reviewer who raised it explicitly agrees (or the owner decides) — silence never counts; an environment model drawn as a 2D plan and a 3D view feeds computed geometry checks (180° line, routes through walls, sightlines, expected shot size, lens contact, character heights); a per-character look timeline keeps clothing, hair and damage consistent; a fix desk merges every reviewer's asks per pane into one proposed area-only fix image; references export to a library for later chapters. The orchestrator mediates and never decides. Changes are reviewed in scoped, batched rounds against a stable findings ledger. The page shows the run live with a view per reviewer.",
       "author": "PeckBoard",
       "homepage": "https://github.com/PeckBoard/storyboarding",
-      "version": "1.11.5",
+      "version": "1.12.0",
       "tags": [
         "storyboard",
         "review",
@@ -672,14 +672,15 @@
       "capabilities": [
         "store",
         "files-read",
+        "files-write",
         "projects",
         "models",
         "sessions-orchestrate",
         "sessions-read",
         "user-authority"
       ],
-      "url": "https://github.com/PeckBoard/storyboarding/releases/download/v1.11.5/storyboarding.wasm",
-      "sha256": "4822799d6b55696ec842757220dc9f3bc827b5c15f8ab8229c18e5d208ab95d5",
+      "url": "https://github.com/PeckBoard/storyboarding/releases/download/v1.12.0/storyboarding.wasm",
+      "sha256": "db2492d7a9f87184e65f27ba81344ef3f20ccb1a5fe7cdd0fe071bff218c8357",
       "min_peckboard": "0.2.0"
     }
   ],
