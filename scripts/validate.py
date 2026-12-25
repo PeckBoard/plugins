@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Validate registry.json for the Peckboard plugin registry.
+"""Validate the Peckboard plugin registry indexes.
+
+`registry.json` (schema_version 1) serves old installs; `registry-v2.json`
+(schema_version 2, entries declare `capabilities`) serves Peckboard 0.2.0+.
 
 Structural checks run with the standard library only (no pip deps), so the
 CI gate stays dependency-free. Pass --verify-checksums to additionally
@@ -7,7 +10,9 @@ download each plugin .wasm and confirm its SHA-256 matches the index (this
 one needs network access).
 
 Usage:
-    python scripts/validate.py [--verify-checksums] [path/to/registry.json]
+    python scripts/validate.py [--verify-checksums] [path/to/index.json ...]
+
+Without a path, both indexes in the current directory are checked.
 """
 
 import hashlib
@@ -23,7 +28,10 @@ VERSION_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+([.-].+)?$")
 TAG_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 
 REQUIRED = ["id", "name", "description", "author", "version", "hooks", "url", "sha256"]
-ALLOWED = set(REQUIRED) | {"homepage", "min_peckboard", "tags", "category"}
+ALLOWED = set(REQUIRED) | {"homepage", "min_peckboard", "tags", "category", "stability"}
+STABILITIES = ("stable", "experimental")
+CAPABILITY_RE = re.compile(r"^[a-z][a-z0-9.-]*$")
+DEFAULT_PATHS = ["registry.json", "registry-v2.json"]
 
 CRATE_REQUIRED = ["id", "name", "description", "author", "version"]
 CRATE_ALLOWED = set(CRATE_REQUIRED) | {
@@ -73,8 +81,8 @@ MCP_OAUTH_ALLOWED = {
 DOWNLOAD_CAP = 64 * 1024 * 1024  # 64 MiB — matches Peckboard's install cap.
 
 
-def fail(errors):
-    print(f"registry.json is INVALID ({len(errors)} error(s)):", file=sys.stderr)
+def fail(path, errors):
+    print(f"{path} is INVALID ({len(errors)} error(s)):", file=sys.stderr)
     for e in errors:
         print(f"  - {e}", file=sys.stderr)
     sys.exit(1)
@@ -116,8 +124,12 @@ def validate_structure(data):
     errors = []
     if not isinstance(data, dict):
         return ["top level must be an object"]
-    if data.get("schema_version") != 1:
-        errors.append("schema_version must be the integer 1")
+    version = data.get("schema_version")
+    if version not in (1, 2):
+        errors.append("schema_version must be the integer 1 or 2")
+    v2 = version == 2
+    required = REQUIRED + (["capabilities"] if v2 else [])
+    allowed = ALLOWED | ({"capabilities"} if v2 else set())
     plugins = data.get("plugins")
     if not isinstance(plugins, list):
         return errors + ["`plugins` must be an array"]
@@ -128,11 +140,11 @@ def validate_structure(data):
         if not isinstance(p, dict):
             errors.append(f"{where} must be an object")
             continue
-        for k in REQUIRED:
+        for k in required:
             if k not in p:
                 errors.append(f"{where} missing required field `{k}`")
         for k in p:
-            if k not in ALLOWED:
+            if k not in allowed:
                 errors.append(f"{where} has unknown field `{k}`")
 
         pid = p.get("id")
@@ -166,6 +178,18 @@ def validate_structure(data):
                 for h in hooks:
                     if not isinstance(h, str) or not HOOK_RE.match(h):
                         errors.append(f"{where}.hooks entry `{h}` is not a valid hook id")
+
+        caps = p.get("capabilities")
+        if v2 and "capabilities" in p:
+            if not isinstance(caps, list) or not all(
+                isinstance(c, str) and CAPABILITY_RE.match(c) for c in caps
+            ):
+                errors.append(f"{where}.capabilities must be an array of capability ids")
+            elif len(caps) != len(set(caps)):
+                errors.append(f"{where}.capabilities has duplicates")
+
+        if "stability" in p and p["stability"] not in STABILITIES:
+            errors.append(f"{where}.stability must be one of: {', '.join(STABILITIES)}")
 
         url = p.get("url")
         if "url" in p and (not isinstance(url, str) or not url.startswith("https://")):
@@ -360,30 +384,33 @@ def verify_checksums(plugins):
     return errors
 
 
-def main():
-    args = sys.argv[1:]
-    do_checksums = "--verify-checksums" in args
-    args = [a for a in args if a != "--verify-checksums"]
-    path = args[0] if args else "registry.json"
-
+def check_index(path, do_checksums):
     with open(path, encoding="utf-8") as fh:
         try:
             data = json.load(fh, object_pairs_hook=reject_duplicate_keys)
         except ValueError as exc:
-            fail([str(exc)])
+            fail(path, [str(exc)])
 
     errors = validate_structure(data)
     if errors:
-        fail(errors)
+        fail(path, errors)
     mcp_count = len(data.get("mcp_servers", []))
-    print(f"registry.json structure OK ({len(data['plugins'])} plugin(s), {mcp_count} mcp server(s))")
+    print(f"{path} structure OK ({len(data['plugins'])} plugin(s), {mcp_count} mcp server(s))")
 
     if do_checksums:
         print("verifying checksums...")
         errors = verify_checksums(data["plugins"])
         if errors:
-            fail(errors)
+            fail(path, errors)
         print("all checksums OK")
+
+
+def main():
+    args = sys.argv[1:]
+    do_checksums = "--verify-checksums" in args
+    paths = [a for a in args if a != "--verify-checksums"] or DEFAULT_PATHS
+    for path in paths:
+        check_index(path, do_checksums)
 
 
 if __name__ == "__main__":

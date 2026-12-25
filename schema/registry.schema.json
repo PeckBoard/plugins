@@ -8,9 +8,9 @@
   "required": ["schema_version", "plugins"],
   "properties": {
     "schema_version": {
-      "description": "Index format version. Bumped only on a breaking change to this schema.",
+      "description": "Index format version: 1 for registry.json (old installs), 2 for registry-v2.json (Peckboard 0.2.0+).",
       "type": "integer",
-      "const": 1
+      "enum": [1, 2]
     },
     "plugins": {
       "type": "array",
@@ -118,6 +118,16 @@
           "description": "Optional minimum Peckboard version this plugin supports (semver).",
           "type": "string",
           "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([.-].+)?$"
+        },
+        "capabilities": {
+          "description": "Host capabilities the plugin asks for. Used by schema_version 2 entries.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" }
+        },
+        "stability": {
+          "description": "`experimental` plugins are badged in the UI. Absent means stable.",
+          "enum": ["stable", "experimental"]
         },
         "permissions": { "type": "array", "items": { "type": "string" } },
         "tags": { "type": "array", "items": { "type": "string" } },

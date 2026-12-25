@@ -25,12 +25,14 @@ jobs:
           import json, sys
           from jsonschema import Draft202012Validator
           schema = json.load(open("schema/registry.schema.json"))
-          data = json.load(open("registry.json"))
-          errs = sorted(Draft202012Validator(schema).iter_errors(data), key=lambda e: e.path)
-          for e in errs:
-              loc = "/".join(str(p) for p in e.path)
-              print(f"  - {loc or '<root>'}: {e.message}", file=sys.stderr)
-          sys.exit(1 if errs else 0)
+          failed = False
+          for name in ("registry.json", "registry-v2.json"):
+              data = json.load(open(name))
+              for e in Draft202012Validator(schema).iter_errors(data):
+                  failed = True
+                  loc = "/".join(str(p) for p in e.path)
+                  print(f"  - {name} {loc or '<root>'}: {e.message}", file=sys.stderr)
+          sys.exit(1 if failed else 0)
           PY
 
   checksums:
