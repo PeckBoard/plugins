@@ -517,7 +517,7 @@
       "description": "Release Testing: decide whether a commit may go to production. Pick a repository, a worktree and two commits; a planner session maps every code route the change touches, plans and runs a test for each, and the page shows each route live as untested, planned, proven or issue found, with what each test proved (DB, code, gRPC, HTTP, browser, manual). The verdict reads Ready only when every route is proven and every changed symbol without a route is acknowledged.",
       "author": "PeckBoard",
       "homepage": "https://github.com/PeckBoard/release-testing",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "tags": [
         "testing",
         "release",
@@ -541,8 +541,8 @@
         "cards",
         "user-authority"
       ],
-      "url": "https://github.com/PeckBoard/release-testing/releases/download/v1.0.2/release-testing.wasm",
-      "sha256": "39abd07786ad7f68fe88ee817364015bb0f4781b2d6ec15113306e01b9f80ed8",
+      "url": "https://github.com/PeckBoard/release-testing/releases/download/v1.1.0/release-testing.wasm",
+      "sha256": "d1b490e401606257808e76ec49977735c88dc8585b15aa819885c7df9f53b697",
       "min_peckboard": "0.2.0"
     },
     {
