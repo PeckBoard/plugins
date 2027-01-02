@@ -2002,6 +2002,22 @@
       "category": "web"
     },
     {
+      "id": "altworthy",
+      "name": "Altworthy",
+      "description": "Find alternatives to Big Tech apps and compare up to four products by owner, price and license. Check when each fact was verified and follow the source.",
+      "author": "Altworthy",
+      "homepage": "https://altworthy.com/agents",
+      "transport": "http",
+      "url": "https://altworthy.com/mcp",
+      "setup_note": "Lookups need no account or API key. Submitting a product or correction and checking a submission require OAuth.",
+      "tags": [
+        "software",
+        "alternatives",
+        "ownership"
+      ],
+      "category": "web"
+    },
+    {
       "id": "mongodb",
       "name": "MongoDB",
       "description": "MongoDB's official MCP server: query and manage MongoDB databases and Atlas clusters \u2014 find, aggregate, schema inspection, and Atlas administration.",
